@@ -3,6 +3,7 @@ from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
 from constants import PLAYER_RADIUS
 from constants import LINE_WIDTH
+from constants import PLAYER_TURN_SPEED
 from logger import log_state
 from player import Player
 
@@ -23,6 +24,7 @@ def main():
         dt = clock.tick(60) / 1000
         screen.fill("black")
         player.draw(screen)
+        player.update(dt)
         pygame.display.flip()
 
 if __name__ == "__main__":
