@@ -45,6 +45,12 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+            
+            for bullet in shots:
+                if thing.collides_with(bullet):
+                    log_event("asteroid_shot")
+                    pygame.sprite.Sprite.kill(thing)
+                    pygame.sprite.Sprite.kill(bullet)
 
         pygame.display.flip()
 
